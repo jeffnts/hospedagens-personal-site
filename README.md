@@ -122,6 +122,14 @@ Edite [src/config/config.ts](src/config/config.ts) para atualizar os dados comer
 
 **Preços são inteiros em centavos.** O valor `9990` representa R$ 99,90. A função `money()` formata os valores em reais. Cada lista `prices` segue a ordem mensal, semestral e anual. Alterar apenas `discounts` não recalcula os totais. Ao mudar a oferta, revise também a tabela deste README e o preço inicial nos metadados de [index.html](index.html).
 
+### SEO e publicação
+
+O comando `npm run build` gera os arquivos locais para [hospedagens.jeffdoscodigos.com.br](https://hospedagens.jeffdoscodigos.com.br/). A publicação é uma etapa separada.
+
+[src/prerender.tsx](src/prerender.tsx) renderiza a aplicação em HTML e cria os dados estruturados de site e serviço a partir dos planos. [scripts/prerender.mjs](scripts/prerender.mjs) insere o conteúdo e o JSON-LD no HTML final, gera o sitemap e escreve as diretivas de rastreamento. O navegador usa `hydrateRoot` para ativar as interações. Em desenvolvimento, `npm run dev` usa a renderização do cliente.
+
+Publique somente `dist/`. A pasta `dist-ssr/` é intermediária. Se o domínio mudar, atualize `campaign` em [src/config/config.ts](src/config/config.ts), a URL canônica e `og:url` em [index.html](index.html). O sitemap lista apenas a raiz porque as seções da página usam âncoras.
+
 ### Antes de publicar
 
 1. Execute `npm run lint`, `npm run build` e `npm run preview`.
@@ -129,4 +137,5 @@ Edite [src/config/config.ts](src/config/config.ts) para atualizar os dados comer
 3. Alterne os três ciclos e compare os quatro planos com a tabela. Confira o destino e o texto dos links de WhatsApp sem enviar mensagens.
 4. Simule 3 horas e confira o total de R$ 360,00. Verifique se o link de compra abre o painel de hospedagens.
 5. Publique o conteúdo de `dist/` na raiz do domínio da campanha e confira a URL canônica e os metadados sociais.
+6. Confira [robots.txt](https://hospedagens.jeffdoscodigos.com.br/robots.txt) e [sitemap.xml](https://hospedagens.jeffdoscodigos.com.br/sitemap.xml). Na propriedade verificada do [Google Search Console](https://search.google.com/search-console/), envie o sitemap e use a inspeção de URL para verificar a página inicial e solicitar a indexação.
 

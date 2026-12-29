@@ -39,8 +39,7 @@ export function Faq() {
               </h3>
               <div
                 id={id}
-                hidden={!expanded}
-                className="px-3 pb-6 sm:px-5 sm:pr-16 motion-safe:animate-open"
+                className={`px-3 pb-6 sm:px-5 sm:pr-16 ${expanded ? 'motion-safe:animate-open' : 'hidden'}`}
               >
                 <p>{answer}</p>
               </div>

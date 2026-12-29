@@ -16,6 +16,10 @@ export function Hours() {
           Contrate horas adicionais para implementar novas funcionalidades, realizar ajustes,
           melhorar suas automações e evoluir seus projetos sem precisar mudar de plano.
         </p>
+        <p>
+          Você pode pedir ajustes no formulário do site, integrar o sistema de vendas ao atendimento
+          ou automatizar o envio de avisos. O tempo necessário depende do escopo de cada pedido.
+        </p>
         <p>Escolha a quantidade de horas, selecione seu projeto e realize o pagamento via Pix.</p>
         <p>
           As horas adquiridas ficam disponíveis após a confirmação do pagamento e possuem validade

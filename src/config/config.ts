@@ -1,5 +1,6 @@
 ﻿export const client = 'https://projetos.jeffdoscodigos.com.br/'
 export const hosting = client + 'hospedagens'
+export const campaign = 'https://hospedagens.jeffdoscodigos.com.br/'
 export const website = 'https://www.jeffdoscodigos.com.br/br'
 export const hourly = 12000
 export const validity = 30

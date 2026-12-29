@@ -1,4 +1,5 @@
-﻿// Kokonut UI · Boarding Pass e Metric Card, @dorianbaffier (MIT)
+import { useHydrated } from '@/hooks/useHydrated'
+// Kokonut UI · Boarding Pass e Metric Card, @dorianbaffier (MIT)
 // https://kokonutui.com/docs/cards/boarding-pass
 // https://kokonutui.com/docs/cards/metric-card
 import { Clock3, ArrowUpRight } from 'lucide-react'
@@ -10,7 +11,7 @@ const DIGITS = Array.from({ length: 10 }, (_, i) => i)
 function RollingNumber({ value }: { value: string }) {
   const chars = value.split('')
   return (
-    <span aria-hidden className='inline-flex whitespace-pre leading-none tabular-nums'>
+    <span aria-hidden data-nosnippet="" className='inline-flex whitespace-pre leading-none tabular-nums'>
       {chars.map((char, i) => {
         // Keyed from the right, so units stay put when the length changes.
         const key = chars.length - i
@@ -51,6 +52,7 @@ const colors: Record<string, string> = {
 type PlanProps = { plan: (typeof plans)[number]; cycle: number }
 
 export function PlanCard({ plan, cycle }: PlanProps) {
+  const hydrated = useHydrated()
   const price = money(plan.prices[cycle])
   const period = ['por mês', 'antecipados por 6 meses', 'antecipados por 12 meses'][cycle]
 
@@ -71,8 +73,8 @@ export function PlanCard({ plan, cycle }: PlanProps) {
         </h3>
         <p className="flex-1">{plan.text}</p>
         <strong className="mt-7 flex text-[clamp(26px,2.25vw,32px)] font-bold tracking-tight">
-          <span className="sr-only">{price}</span>
-          <RollingNumber value={price} />
+          <span className={hydrated ? 'sr-only' : 'leading-none tabular-nums'}>{price}</span>
+          {hydrated && <RollingNumber value={price} />}
         </strong>
         <span key={cycle} className="mt-2 text-sm motion-safe:animate-period">{period}</span>
       </div>

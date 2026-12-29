@@ -1,8 +1,10 @@
-﻿import { useEffect, useState } from 'react'
+import { useHydrated } from '@/hooks/useHydrated'
+import { useEffect, useState } from 'react'
 import { headlineInterval, headlines } from '@/config'
 import { Highlight } from '@/components/ui/hero-highlight'
 
 export function HeroTitle({ paused }: { paused: boolean }) {
+  const hydrated = useHydrated()
   const [current, setCurrent] = useState(0)
 
   useEffect(() => {
@@ -29,13 +31,13 @@ export function HeroTitle({ paused }: { paused: boolean }) {
   }, [paused])
 
   return (
-    <h1 className="motion-safe:animate-arrive">
+    <h1 aria-label={'Muito mais que hospedagem. ' + headlines[0].join('')} className="motion-safe:animate-arrive">
       Muito mais que hospedagem.{' '}
-      <span className="sr-only">{headlines[0].join('')}</span>
-      <span aria-hidden="true" className="grid text-accent">
-        {headlines.map(([start, word, end], index) => (
+      <span className="grid text-accent">
+        {(hydrated ? headlines : headlines.slice(0, 1)).map(([start, word, end], index) => (
           <span
             key={word}
+            aria-hidden={current !== index}
             className={`col-start-1 row-start-1 motion-safe:transition-[opacity,translate] motion-safe:duration-300 ${
               current === index
                 ? 'opacity-100 motion-safe:delay-200'

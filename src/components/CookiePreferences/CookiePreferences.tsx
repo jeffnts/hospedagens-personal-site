@@ -1,9 +1,12 @@
+import { useHydrated } from '@/hooks/useHydrated'
 import { useState } from 'react'
 import { Cookie } from 'lucide-react'
 
 const consentKey = 'jeffnts:cookie-preference:v1'
 
 export function CookiePreferences() {
+  // A preferência é local. O HTML inicial deve ser igual em todos os navegadores.
+  const hydrated = useHydrated()
   const [open, setOpen] = useState(() => {
     try {
       const choice = localStorage.getItem(consentKey)
@@ -25,7 +28,8 @@ export function CookiePreferences() {
 
   return (
     <dialog
-      open={open}
+      open={hydrated && open}
+      data-nosnippet=""
       className="fixed inset-x-0 top-auto bottom-0 z-5 m-0 max-h-[65dvh] w-full overflow-auto border-t bg-page pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] text-[14px] text-copy shadow-[0_-5px_24px_#08113014] md:pt-6 md:pb-[calc(24px+env(safe-area-inset-bottom))] md:text-base motion-safe:open:animate-slide"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-info"
