@@ -1,0 +1,148 @@
+﻿@import "tailwindcss";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) { @slot; }
+  }
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1081px;
+  --font-sans: system-ui, 'Segoe UI', sans-serif;
+  --color-page: #fff;
+  --color-soft: #f5f8ff;
+  --color-ink: #101d40;
+  --color-copy: #465572;
+  --color-line: #dae2f1;
+  --color-accent: #5045dc;
+  --color-action: #00796c;
+  --color-halo: #d5d3ff;
+  --color-sky-glow: #d7eefc;
+  --animate-arrive: arrive .55s ease-out backwards;
+  --animate-marker: marker .65s .35s ease-out backwards;
+  --animate-slide: slide .42s ease-out;
+  --animate-open: arrive .24s ease-out;
+  --animate-card-gradient: card-gradient 5s ease-in-out infinite alternate;
+  @keyframes card-gradient {
+    from { background-position: 0% 50% }
+    to { background-position: 100% 50% }
+  }
+  --animate-period: period .32s ease-out;
+  @keyframes period {
+    from { opacity: .25; translate: 0 5px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  @keyframes card-entry {
+    from { opacity: 0; transform: translateY(24px) scale(.975) }
+    to { opacity: 1; transform: translateY(0) scale(1) }
+  }
+  --animate-orbit: orbit 48s linear infinite;
+  @keyframes orbit {
+    from { offset-distance: var(--start) }
+    to { offset-distance: calc(var(--start) + 100%) }
+  }
+  @keyframes arrive {
+    from { opacity: 0; translate: 0 16px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  @keyframes marker {
+    from { transform: scaleX(0) }
+    to { transform: scaleX(1) }
+  }
+  @keyframes slide {
+    from { transform: translateY(100%) }
+    to { transform: translateY(0) }
+  }
+}
+
+@layer base {
+  :root {
+    @apply scheme-light scroll-pt-20 sm:scroll-pt-24 motion-safe:scroll-smooth;
+    @variant dark {
+      @apply scheme-dark;
+      --color-page: #091227;
+      --color-ink: #f1f5ff;
+      --color-copy: #bdcbe4;
+      --color-soft: #101d37;
+      --color-line: #2b3958;
+      --color-accent: #a6a1ff;
+      --color-action: #50e5cc;
+      --color-halo: #332e71;
+      --color-sky-glow: #113953;
+    }
+  }
+  * { @apply border-line }
+  body { @apply bg-page text-copy leading-[1.6] has-[dialog[open]]:pb-[230px] md:has-[dialog[open]]:pb-[150px] }
+  section { @apply py-14 text-center md:py-[86px] }
+  h1,h2,h3,strong,summary { @apply font-bold text-ink leading-[1.16] }
+  h1,h2 { @apply tracking-[-.047em] }
+  h1 { @apply text-[clamp(36px,7.6vw,54px)] md:text-[clamp(42px,4.47vw,64px)] leading-[1.058] font-[750] }
+  h2 { @apply mx-auto mb-[22px] max-w-[780px] text-balance text-[clamp(31px,3vw,42px)] }
+  h3 { @apply mt-[15px] mb-2.5 text-[20px] tracking-[-.03em] }
+  a { @apply font-semibold text-action underline underline-offset-4 }
+  button,summary,label:has(input) { @apply cursor-pointer }
+  button:disabled { @apply cursor-default opacity-45 }
+  :focus-visible,label:has(input:focus-visible) { @apply outline-3 outline-offset-4 outline-accent }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @variant motion-safe {
+      animation: arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+      &:focus-within { animation: none }
+    }
+  }
+}
+
+@keyframes travel {
+  to { stroke-dashoffset: -100 }
+}
+
+@utility scroll-beam {
+  @supports (animation-timeline: view()) {
+    @variant motion-safe {
+      animation: travel linear both;
+      animation-timeline: --section;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@utility card-motion {
+  @variant motion-safe {
+    @apply transition-[translate,box-shadow,border-color] duration-300 ease-out;
+    @apply hover:-translate-y-1.5 focus-within:-translate-y-1.5;
+    @supports (animation-timeline: view()) {
+      animation: card-entry ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+      @variant sm {
+        &:nth-child(2n) { animation-range: entry 6% entry 48% }
+      }
+      @variant lg {
+        &:nth-child(3) { animation-range: entry 12% entry 54% }
+        &:nth-child(4):last-child { animation-range: entry 18% entry 60% }
+      }
+      &:focus-within { animation: none }
+    }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-9/10 max-w-[1200px] [&>p]:mx-auto [&>p]:max-w-[820px] }
+  .bar { @apply flex min-h-[68px] items-center justify-between gap-2 sm:min-h-[82px] sm:gap-6 }
+  .bar a { @apply text-ink no-underline hover:text-accent }
+  .btn {
+    @apply inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[11px] bg-action px-[23px] font-[650] text-page no-underline
+      hover:shadow-[0_4px_16px_#3846ad30] hover:brightness-108 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 [&_svg]:size-5;
+  }
+  .secondary { @apply border border-copy/35 bg-page text-ink }
+  .split { @apply grid max-w-[650px] items-center gap-10 text-left md:max-w-[1200px] md:grid-cols-[52%_46%] md:gap-[2%] }
+  .cards { @apply my-10 grid gap-[18px] text-left sm:grid-cols-2 lg:grid-cols-4 }
+}
